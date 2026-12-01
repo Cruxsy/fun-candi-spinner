@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUN CANDI — Mystery Spinner v5 (Pointer Shape Fixed)</title>
+<style>
+:root{
+  --ink:#342318;--cream:#fff4df;--paper:#fffdf7;--red:#ef3545;--yellow:#ffda32;
+  --purple:#5a2ea6;--teal:#21b9b1;--orange:#f3a13b;--brown:#7a4a30;
+  --green:#a6d65b;--pink:#f16d9a;--pale-pink:#efbfd0;--gold:#f0cf4d;
+  --shadow:rgba(52,35,24,.18);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 7% 10%,rgba(255,218,50,.32) 0 110px,transparent 112px),
+    radial-gradient(circle at 96% 90%,rgba(239,53,69,.16) 0 145px,transparent 147px),
+    var(--cream);
+}
+.page{max-width:1230px;margin:auto;padding:22px 20px 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:58px;height:58px;border:3px solid var(--ink);border-radius:18px;background:var(--yellow);
+  display:grid;place-items:center;font-size:30px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg)
+}
+.brand-name{font-size:26px;line-height:1;font-weight:1000;letter-spacing:1px}
+.brand-sub{font-size:10px;font-weight:900;letter-spacing:2px;color:#a72839;margin-top:6px}
+.edition{background:var(--purple);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:9px 15px;font-size:12px;font-weight:1000;transform:rotate(2deg)}
+.hero{display:grid;grid-template-columns:1fr 1fr;border:4px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--paper);box-shadow:8px 8px 0 var(--ink)}
+.intro{
+  min-height:560px;padding:34px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#54258b 0 48%,#20aaa8 48% 100%)
+}
+.intro:after{
+  content:"";position:absolute;width:300px;height:300px;border:3px dashed #ffffff35;
+  border-radius:50%;right:-130px;bottom:-125px
+}
+.sticker{display:inline-block;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);padding:7px 12px;font-size:12px;font-weight:1000;transform:rotate(-2deg)}
+h1{font-size:clamp(48px,6vw,78px);line-height:.9;letter-spacing:-3px;margin:22px 0 12px;font-weight:1000;text-shadow:4px 4px 0 #a51f32}
+.subtitle{font-size:17px;letter-spacing:1px;text-transform:uppercase;font-weight:1000;color:var(--yellow)}
+.intro p{font-size:15px;line-height:1.55;max-width:470px;margin:22px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;max-width:480px}
+.stat{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:9px;padding:8px 10px;font-size:11px;font-weight:1000}
+.stat:nth-child(2){background:#ffb5c8}.stat:nth-child(3){background:#c5e98b}
+.candy-dots{position:absolute;bottom:25px;left:34px;display:flex;gap:10px}
+.bean{width:40px;height:25px;border:2px solid #392519;border-radius:50%;box-shadow:inset 5px 3px 0 #ffffff70,2px 3px 0 #0003;transform:rotate(-25deg)}
+.bean:nth-child(1){background:var(--orange)}.bean:nth-child(2){background:var(--green);transform:rotate(20deg)}
+.bean:nth-child(3){background:var(--pink)}.bean:nth-child(4){background:var(--gold);transform:rotate(12deg)}
+
+.game{padding:25px 22px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 90% 5%,#ffdc4a66 0 80px,transparent 82px),linear-gradient(160deg,#fffaf0,#ffe8b9)}
+.game h2{font-size:19px;text-transform:uppercase;margin:0;font-weight:1000;letter-spacing:1px}
+.game .sub{font-size:12px;color:#80664a;margin-top:5px;font-weight:700}
+
+.spinner-shell{
+  width:min(100%,430px);aspect-ratio:1;position:relative;margin:20px auto 14px;
+  filter:drop-shadow(0 10px 0 rgba(52,35,24,.14));
+}
+.spinner-shell svg{width:100%;height:100%;display:block}
+.pointer{
+  position:absolute;z-index:6;left:50%;top:-7px;transform:translateX(-50%);
+  width:76px;height:74px;pointer-events:none
+}
+.pointer svg{display:block;width:100%;height:100%;overflow:visible}
+
+.spin-btn{border:3px solid var(--ink);border-radius:999px;padding:14px 29px;background:var(--red);color:white;font-size:16px;letter-spacing:1px;font-weight:1000;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.spin-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.spin-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.spin-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.result{width:min(100%,430px);min-height:82px;margin-top:15px;padding:12px 14px;background:#fff;border:3px dashed var(--ink);border-radius:16px}
+.result small{display:block;font-size:10px;letter-spacing:1.4px;font-weight:1000;color:#8b7057}
+.result strong{display:block;font-size:21px;margin-top:4px}
+.reveal{display:none;margin-top:9px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);padding:9px 18px;font-weight:1000;cursor:pointer}
+.reveal.show{display:inline-block}
+
+.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:23px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:20px;box-shadow:5px 5px 0 var(--shadow)}
+.panel h2{font-size:18px;text-transform:uppercase;margin:0 0 13px}
+.flavor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.flavor-card{border:2px solid var(--ink);border-radius:13px;padding:11px 12px;display:flex;align-items:center;gap:10px;min-height:73px}
+.swatch{width:28px;height:28px;border:2px solid #34231855;border-radius:9px;flex:none;box-shadow:inset 4px 3px 0 #ffffff88}
+.flavor-card b{display:block;font-size:11px;margin-bottom:4px}
+.flavor-card span{display:block;font-size:12px;line-height:1.3}
+.flavor-card em{font-style:normal;font-weight:800;color:#88684a}
+.instructions{display:grid;gap:10px}
+.instruction{background:#f8efdf;border:2px solid #e4d4bd;border-radius:12px;padding:12px;display:flex;gap:11px;align-items:flex-start}
+.num{background:var(--red);color:#fff;border:2px solid var(--ink);width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:12px;font-weight:1000;flex:none}
+.instruction b{display:block;font-size:12px;margin-bottom:4px}.instruction span{font-size:12px;line-height:1.4}
+.note{font-size:11px;color:#826a50;text-align:center;font-weight:700;margin-top:19px;line-height:1.5}
+
+.legend{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px;width:min(100%,430px)
+}
+.legend-item{
+  background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 8px 10px;font-size:10px;font-weight:900;line-height:1.3
+}
+.legend-item i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;border:1px solid rgba(0,0,0,.25)}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20;display:none}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr}.intro{min-height:430px}.lower{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .page{padding:13px 11px 28px}.edition{font-size:9px;padding:7px 9px}.intro{padding:26px 22px;min-height:450px}
+  h1{font-size:57px}.candy-dots{left:22px}.spinner-shell{width:min(90vw,410px)}.flavor-grid{grid-template-columns:1fr}
+  .legend{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🍬</div>
+      <div>
+        <div class="brand-name">FUN CANDI</div>
+        <div class="brand-sub">MYSTERY FLAVOR CHALLENGE</div>
+      </div>
+    </div>
+    <div class="edition">12 FLAVORS · 6 COLORS</div>
+  </header>
+
+  <main class="hero">
+    <section class="intro">
+      <span class="sticker">DARE TO COMPARE!</span>
+      <h1>FUN<br>CANDI!</h1>
+      <div class="subtitle">12 mystery flavors · 6 color pairs</div>
+      <p>
+        Putar spinner, ambil satu gummy cube sesuai warna yang ditunjuk, lalu coba tebak rasa yang kamu dapatkan.
+        Setiap warna memiliki dua kemungkinan rasa, jadi hasil akhirnya selalu penuh kejutan.
+      </p>
+      <div class="stats">
+        <span class="stat">6 WARNA SPINNER</span>
+        <span class="stat">12 VARIAN RASA</span>
+        <span class="stat">48 GUMMY CUBE · 120 GRAM</span>
+      </div>
+      <div class="candy-dots" aria-hidden="true"><i class="bean"></i><i class="bean"></i><i class="bean"></i><i class="bean"></i></div>
+    </section>
+
+    <section class="game">
+      <h2>PUTAR MYSTERY SPINNER!</h2>
+      <div class="sub">Spinner menentukan warna. Rasa tetap menjadi kejutan.</div>
+
+      <div class="spinner-shell">
+        <div class="pointer" aria-hidden="true">
+          <svg viewBox="0 0 76 74">
+            <polygon points="3,2 73,2 38,70" fill="#342318"/>
+            <polygon points="20,8 56,8 38,43" fill="#ffda32"/>
+          </svg>
+        </div>
+        <svg viewBox="0 0 500 500" aria-label="Spinner FUN CANDI">
+          <defs>
+            <filter id="innerShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feOffset dx="0" dy="2"/>
+              <feGaussianBlur stdDeviation="2" result="offset-blur"/>
+              <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+              <feFlood flood-color="#ffffff" flood-opacity=".5" result="color"/>
+              <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+              <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+            </filter>
+          </defs>
+
+          <!-- outer ring -->
+          <circle cx="250" cy="250" r="236" fill="#ffffff" stroke="#342318" stroke-width="8"></circle>
+          <circle cx="250" cy="250" r="222" fill="#fef9ec" stroke="#ffffff" stroke-width="4"></circle>
+
+          <!-- spinning group -->
+          <g id="wheelGroup" transform="rotate(0 250 250)"></g>
+
+          <!-- center hub -->
+          <circle cx="250" cy="250" r="42" fill="#ffffff" stroke="#342318" stroke-width="4"></circle>
+          <circle cx="250" cy="250" r="34" fill="#5a2ea6"></circle>
+          <text x="250" y="262" text-anchor="middle" font-size="30" font-weight="1000" fill="#ffffff" font-family="Trebuchet MS, Arial">FC</text>
+        </svg>
+      </div>
+
+      <button class="spin-btn" id="spinBtn" type="button">PUTAR SPINNER</button>
+
+      <div class="result" aria-live="polite">
+        <small id="resultLabel">HASIL SPINNER</small>
+        <strong id="resultText">Siap menerima kejutan?</strong>
+        <button class="reveal" id="revealBtn" type="button">BUKA RASA MISTERI</button>
+      </div>
+
+      <div class="legend" id="legend"></div>
+    </section>
+  </main>
+
+  <section class="lower">
+    <div class="panel">
+      <h2>🍭 6 Warna · 12 Rasa</h2>
+      <div class="flavor-grid" id="flavorGrid"></div>
+    </div>
+    <div class="panel">
+      <h2>🎯 Cara Bermain</h2>
+      <div class="instructions">
+        <div class="instruction"><i class="num">1</i><div><b>PUTAR SPINNER</b><span>Tekan tombol dan tunggu sampai roda berhenti.</span></div></div>
+        <div class="instruction"><i class="num">2</i><div><b>AMBIL GUMMY CUBE</b><span>Ambil satu permen secara acak sesuai warna yang ditunjuk.</span></div></div>
+        <div class="instruction"><i class="num">3</i><div><b>COBA DAN TEBAK</b><span>Cicipi permen, lalu tebak rasa yang kamu dapatkan.</span></div></div>
+        <div class="instruction"><i class="num">4</i><div><b>UNGKAP RASANYA</b><span>Tekan “Buka Rasa Misteri” untuk melihat simulasi salah satu dari dua rasa pada warna tersebut.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">
+    FUN CANDI · MORE THAN JUST CANDY!<br>
+    Spinner telah dirapikan dengan gaya wheel-game yang lebih bersih dan terstruktur. Setiap segmen mewakili satu pasangan warna dan dua kemungkinan rasa.
+  </p>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const segments = [
+    { colorName: "Kuning-Oranye", top: "Mangga", bottom: "Cabai", fill: "#f3a13b", text: "#2e1d12" },
+    { colorName: "Cokelat", top: "Cokelat", bottom: "Kopi", fill: "#7a4a30", text: "#ffffff" },
+    { colorName: "Hijau Muda", top: "Melon", bottom: "Jeruk Nipis", fill: "#a6d65b", text: "#2e1d12" },
+    { colorName: "Merah Muda", top: "Stroberi", bottom: "Asam Jawa", fill: "#f16d9a", text: "#2e1d12" },
+    { colorName: "Merah Muda Pucat", top: "Leci", bottom: "Jahe Merah", fill: "#efbfd0", text: "#2e1d12" },
+    { colorName: "Kuning Keemasan", top: "Kelapa Pandan", bottom: "Kunyit Asam", fill: "#f0cf4d", text: "#2e1d12" }
+  ];
+
+  // inspiration: cleaner "fortune wheel" layouts with centered wedge labels
+  const svgNS = "http://www.w3.org/2000/svg";
+  const wheelGroup = document.getElementById("wheelGroup");
+  const legend = document.getElementById("legend");
+  const flavorGrid = document.getElementById("flavorGrid");
+  const cx = 250, cy = 250, r = 220;
+  const arc = 360 / segments.length;
+
+  function polar(cx, cy, radius, angleDeg) {
+    const a = (angleDeg - 90) * Math.PI / 180;
+    return { x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a) };
+  }
+
+  function slicePath(startAngle, endAngle) {
+    const p1 = polar(cx, cy, r, startAngle);
+    const p2 = polar(cx, cy, r, endAngle);
+    const largeArc = endAngle - startAngle <= 180 ? 0 : 1;
+    return `M ${cx} ${cy} L ${p1.x} ${p1.y} A ${r} ${r} 0 ${largeArc} 1 ${p2.x} ${p2.y} Z`;
+  }
+
+  segments.forEach((seg, i) => {
+    const start = -30 + i * arc;
+    const end = start + arc;
+    const mid = (start + end) / 2;
+
+    const path = document.createElementNS(svgNS, "path");
+    path.setAttribute("d", slicePath(start, end));
+    path.setAttribute("fill", seg.fill);
+    wheelGroup.appendChild(path);
+
+    const radialLine = document.createElementNS(svgNS, "line");
+    const l1 = polar(cx, cy, 0, start);
+    const l2 = polar(cx, cy, r, start);
+    radialLine.setAttribute("x1", l1.x); radialLine.setAttribute("y1", l1.y);
+    radialLine.setAttribute("x2", l2.x); radialLine.setAttribute("y2", l2.y);
+    radialLine.setAttribute("stroke", "rgba(255,255,255,.95)");
+    radialLine.setAttribute("stroke-width", "5");
+    wheelGroup.appendChild(radialLine);
+
+    const textPos = polar(cx, cy, 115, mid);
+    const text = document.createElementNS(svgNS, "text");
+    text.setAttribute("x", textPos.x);
+    text.setAttribute("y", textPos.y - 12);
+    text.setAttribute("text-anchor", "middle");
+    text.setAttribute("font-family", "Trebuchet MS, Arial");
+    text.setAttribute("font-size", "14");
+    text.setAttribute("font-weight", "1000");
+    text.setAttribute("fill", seg.text);
+    text.setAttribute("paint-order", "stroke");
+    text.setAttribute("stroke", seg.text === "#ffffff" ? "rgba(0,0,0,.15)" : "rgba(255,255,255,.15)");
+    text.setAttribute("stroke-width", "1");
+
+    const top = document.createElementNS(svgNS, "tspan");
+    top.setAttribute("x", textPos.x);
+    top.setAttribute("dy", "0");
+    top.textContent = seg.top.toUpperCase();
+
+    const or = document.createElementNS(svgNS, "tspan");
+    or.setAttribute("x", textPos.x);
+    or.setAttribute("dy", "17");
+    or.setAttribute("font-size", "12");
+    or.setAttribute("font-weight", "900");
+    or.textContent = "atau";
+
+    const bottom = document.createElementNS(svgNS, "tspan");
+    bottom.setAttribute("x", textPos.x);
+    bottom.setAttribute("dy", "17");
+    bottom.textContent = seg.bottom.toUpperCase();
+
+    text.appendChild(top);
+    text.appendChild(or);
+    text.appendChild(bottom);
+    wheelGroup.appendChild(text);
+
+    // legend and flavor cards
+    const li = document.createElement("div");
+    li.className = "legend-item";
+    li.innerHTML = `<i style="background:${seg.fill}"></i>${seg.top} / ${seg.bottom}`;
+    legend.appendChild(li);
+
+    const card = document.createElement("div");
+    card.className = "flavor-card";
+    card.innerHTML = `<i class="swatch" style="background:${seg.fill}"></i><div><b>${seg.colorName.toUpperCase()}</b><span>${seg.top} <em>atau</em> ${seg.bottom}</span></div>`;
+    flavorGrid.appendChild(card);
+  });
+
+  const colors = ["#f3a13b","#7a4a30","#a6d65b","#f16d9a","#efbfd0","#f0cf4d","#54258b"];
+  const wheel = document.getElementById("wheelGroup");
+  const spinBtn = document.getElementById("spinBtn");
+  const revealBtn = document.getElementById("revealBtn");
+  const resultLabel = document.getElementById("resultLabel");
+  const resultText = document.getElementById("resultText");
+  const confetti = document.getElementById("confetti");
+
+  let rotation = 0, selected = null, busy = false;
+
+  function celebrate() {
+    confetti.innerHTML = "";
+    confetti.style.display = "block";
+    for (let i = 0; i < 55; i++) {
+      const bit = document.createElement("i");
+      bit.style.left = Math.random() * 100 + "%";
+      bit.style.background = colors[i % colors.length];
+      bit.style.animationDelay = (Math.random() * .45) + "s";
+      bit.style.transform = `rotate(${Math.random() * 180}deg)`;
+      confetti.appendChild(bit);
+    }
+    setTimeout(() => confetti.style.display = "none", 3000);
+  }
+
+  // Animate the SVG wheel frame-by-frame. Setting the SVG transform
+  // attribute directly only jumps to the final angle in some browsers.
+  function animateWheel(fromAngle, toAngle, duration = 5200) {
+    return new Promise((resolve) => {
+      const startTime = performance.now();
+
+      function frame(now) {
+        const elapsed = Math.min((now - startTime) / duration, 1);
+
+        // Ease-out cubic: quick spin at the beginning, smooth slowdown at the end.
+        const eased = 1 - Math.pow(1 - elapsed, 3);
+        const angle = fromAngle + (toAngle - fromAngle) * eased;
+
+        wheel.setAttribute("transform", `rotate(${angle} 250 250)`);
+
+        if (elapsed < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          wheel.setAttribute("transform", `rotate(${toAngle} 250 250)`);
+          resolve();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    });
+  }
+
+  spinBtn.addEventListener("click", async () => {
+    if (busy) return;
+
+    busy = true;
+    selected = Math.floor(Math.random() * segments.length);
+    revealBtn.classList.remove("show");
+    resultLabel.textContent = "SPINNER SEDANG BERPUTAR";
+    resultText.textContent = "Menentukan satu dari enam warna...";
+    resultText.style.color = "#342318";
+    spinBtn.disabled = true;
+
+    const current = ((rotation % 360) + 360) % 360;
+    const target = (360 - selected * 60) % 360;
+    let adjust = (target - current + 360) % 360;
+    if (adjust < 15) adjust += 360;
+
+    const startAngle = rotation;
+    const finalAngle = rotation + 360 * 6 + adjust;
+
+    await animateWheel(startAngle, finalAngle, 5200);
+    rotation = finalAngle;
+
+    resultLabel.textContent = "WARNA YANG TERPILIH";
+    resultText.textContent = segments[selected].colorName.toUpperCase();
+    resultText.style.color = "#5a2ea6";
+    revealBtn.classList.add("show");
+    spinBtn.disabled = false;
+    busy = false;
+  });
+
+  revealBtn.addEventListener("click", () => {
+    if (selected === null) return;
+    const seg = segments[selected];
+    const choice = Math.random() < .5 ? seg.top : seg.bottom;
+    resultLabel.textContent = "SALAH SATU RASA MISTERI";
+    resultText.textContent = choice.toUpperCase();
+    resultText.style.color = "#b32639";
+    revealBtn.classList.remove("show");
+    celebrate();
+  });
+})();
+</script>
+</body>
+</html>
